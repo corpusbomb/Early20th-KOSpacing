@@ -1,6 +1,6 @@
-# 한국어 역사 자료 자동 띄어쓰기 모델 (Korean Historical Spacing Model)
+# 20세기 전반기 한국어 텍스트 자동 띄어쓰기 모델 (Early20th-KOSpacing)
 
-이 저장소는 1890년대부터 1950년대의 한국어 역사 자료(신문, 잡지 등)에 특화된 자동 띄어쓰기 모델의 추론(Inference) 코드와 학습된 모델 가중치를 포함하고 있습니다.
+이 저장소는 1890년대부터 1940년대 한국어 자료(신문, 잡지 등)에 특화된 자동 띄어쓰기 모델의 추론(Inference) 코드와 학습된 모델 가중치를 포함하고 있습니다.
 
 ## 모델 소개 (Model Introduction)
 - **아키텍처**: Character-level BiLSTM (Bidirectional Long Short-Term Memory)
@@ -26,8 +26,8 @@ python src/inference.py --text "아버지가방에들어가신다"
 ```
 **결과:**
 ```
-Input : 아버지가방에들어가신다
-Output: 아버지가 방에 들어가신다
+Input : 이졔로브터그뎡리를혜아리고
+Output: 이졔로 브터 그 뎡리를 혜아리고
 ```
 
 ### 2. 폴더 단위 일괄 처리 (Batch Processing)
@@ -71,5 +71,6 @@ run_batch_inference(input_folder, output_folder, model_dir=model_dir)
 ```
 
 ## 주의 사항
-- 이 모델은 근대 한국어(1890~1950)에 최적화되어 있어, 현대 한국어와는 띄어쓰기 규범이 다를 수 있습니다.
+- 이 모델은 근대 한국어(1890~1940)에 최적화되어 있어, 현대 한국어와는 띄어쓰기 결과가 다를 수 있습니다.
 - 입력 텍스트의 기존 공백은 모두 제거된 후 모델이 예측한 띄어쓰기가 적용됩니다.
+
